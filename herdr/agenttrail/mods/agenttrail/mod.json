@@ -1,1 +1,13 @@
-{ "place": "right", "size": 340, "title": "Agenttrail Map" }
+{
+  "place": "right",
+  "size": 340,
+  "title": "Agenttrail Map",
+  "palette": [
+    { "title": "Agenttrail: Fit map to view", "command": "agenttrail.fit", "words": "fit zoom map" },
+    { "title": "Agenttrail: Jump to live work", "command": "agenttrail.live", "words": "live follow active" },
+    { "title": "Agenttrail: Zoom in", "command": "agenttrail.zoom-in", "words": "zoom bigger map" },
+    { "title": "Agenttrail: Zoom out", "command": "agenttrail.zoom-out", "words": "zoom smaller map" },
+    { "title": "Agenttrail: Expand map to its own tab", "command": "agenttrail.expand", "words": "expand open tab larger" },
+    { "title": "Agenttrail: Collapse map back to its pane", "command": "agenttrail.collapse", "words": "collapse close tab smaller" }
+  ]
+}

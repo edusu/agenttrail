@@ -34,11 +34,11 @@ One view, normally a 340px panel, full height, on Map's own colours rather than 
 - **Show** on a Map elsewhere pins that Map until focus moves to another repo, or until **Back**.
 - **Polling**: every 3 seconds the view asks its Map for `/board-lite`. With no Map for this repo, it scans the 15 ports every 15 seconds, or every round while a start is pending. A Map must miss two rounds before the view gives it up. Focus changes wake the loop at once.
 - **Redraws** happen when the board really changed, not because its clock moved, and at the poll rate while there is recent work, so ages tick every 3 seconds. Rings and arcs spin. Dashed connectors stay still.
-- **Commands**, for keys of your own or `herdr-app do`: `agenttrail.zoom-in`, `zoom-out`, `fit`, `live`, `expand`, `collapse`. No key is bound by default. Hovers lighten cards, tools and rows.
+- **Commands**, for keys of your own or `herdr-app do`: `agenttrail.zoom-in`, `zoom-out`, `fit`, `live`, `expand`, `collapse`. No key is bound by default; each has a command palette entry (`palette` in `mod.json`) that works while a copy is shown. Hovers lighten cards, tools and rows.
 
 ## Built from
 
-- **One mod**, `mods/agenttrail/`, no layout. `mod.json`: `{ "place": "right", "size": 340, "title": "Agenttrail Map" }`. Beside a terminal in any tab: `pane.split {direction: "right", mod: "agenttrail"}`.
+- **One mod**, `mods/agenttrail/`, no layout. `mod.json`: `{ "place": "right", "size": 340, "title": "Agenttrail Map" }` plus one `palette` entry per command. Beside a terminal in any tab: `pane.split {direction: "right", mod: "agenttrail"}`.
 - `main.js`: the view (`gpui-kit` `View`, `div`, `svg`, `image`, `PathBuilder`; `gpui-base` `h_flex`, `v_flex`). Two `cx.spawn` loops for the copy's life: the feed, and `nextCommand()`. Size from `on_size_change` on the root. Every length is a world length times the zoom, since a mod has no transform.
 - `feed.js`: `Feed`, `pickMap`, `focusFolder`. No Herdr imports; `fetch`, `sleep` and the repo lookup are passed in.
 - `graph.js`: a line-for-line port of the page's `boardLayout`, `graphNodeMetrics`, `graphDetailHeight`, `graphEdge` and `graphLinkEdge` from Map's `public/index.html`, plus `hostOf`, which works out where a copy lives. Pure, and tested against the page's own code.
